@@ -543,6 +543,41 @@
         font-size: .78rem; font-weight: 700; color: var(--ink);
       }
 
+      /* ---------- resume ---------- */
+      .resume-card { scroll-margin-top: 18px; }
+      .resume-card .ms-head { background: var(--pink-soft); }
+      .resume-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      .resume-name { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 1.9rem; line-height: 1.05; margin: 0; }
+      .resume-role {
+        display: inline-block; margin-top: 8px;
+        font-family: "JetBrains Mono", monospace; font-size: .76rem; font-weight: 700;
+        background: var(--butter); border: 2px solid var(--line); border-radius: 999px; padding: 4px 12px;
+      }
+      .resume-contact { font-family: "JetBrains Mono", monospace; font-size: .74rem; font-weight: 700; line-height: 1.9; text-align: right; }
+      @media (max-width: 640px) { .resume-contact { text-align: left; } }
+      .resume-summary { margin: 14px 0 0; font-size: 1rem; max-width: 68ch; }
+      .resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+      .resume-h {
+        font-family: "Nunito", sans-serif; font-weight: 900; font-size: 1.12rem;
+        margin: 22px 0 8px; padding-top: 16px; border-top: 2px dashed var(--lav);
+      }
+      .resume-h .deep-num { font-family: "JetBrains Mono", monospace; font-size: .72rem; font-weight: 700; color: var(--pink-deep); margin-right: 8px; }
+      .resume-sub { font-family: "Nunito", sans-serif; font-weight: 900; font-size: .98rem; margin: 14px 0 6px; }
+      .resume-feature {
+        background: var(--butter-soft); border: 2.5px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow-sm); padding: 14px 18px; margin: 0 0 6px;
+      }
+      .resume-feature p { margin: 4px 0 0; }
+      .resume-list { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 6px; font-size: .95rem; }
+      .resume-list li::marker { color: var(--pink-deep); }
+      .resume-pubs { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 5px; font-size: .95rem; }
+      .resume-pubs .doi { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--ink-soft); white-space: nowrap; }
+      .resume-note { color: var(--ink-soft); font-weight: 700; font-size: .88rem; margin: 10px 0 0; }
+      .resume-skills { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; font-size: .95rem; }
+      .resume-skills dt { font-weight: 900; }
+      .resume-skills dd { margin: 0; }
+      @media (max-width: 560px) { .resume-skills { grid-template-columns: 1fr; gap: 2px; } .resume-skills dd { margin-bottom: 8px; } }
+
       /* ---------- pop-ups ---------- */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 50;
@@ -775,6 +810,23 @@
       }
       :root[data-decoder="gold"] .deep h4 .deep-num { color: #111; }
       :root[data-decoder="gold"] .deep code { background: #f2f2f2; border-radius: 0; }
+      /* resume → CV section */
+      :root[data-decoder="gold"] .resume-card .ms-head { background: transparent; }
+      :root[data-decoder="gold"] .resume-head { display: block; text-align: center; }
+      :root[data-decoder="gold"] .resume-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.7rem; }
+      :root[data-decoder="gold"] .resume-role { background: transparent; border: none; border-radius: 0; padding: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: .95rem; }
+      :root[data-decoder="gold"] .resume-contact { text-align: center; font-weight: 400; margin-top: 6px; }
+      :root[data-decoder="gold"] .resume-summary { max-width: none; text-align: justify; }
+      :root[data-decoder="gold"] .resume-actions { justify-content: center; }
+      :root[data-decoder="gold"] .resume-h {
+        font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .07em; font-size: .92rem;
+        border-top: 1px solid #111;
+      }
+      :root[data-decoder="gold"] .resume-h .deep-num { color: #111; }
+      :root[data-decoder="gold"] .resume-sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+      :root[data-decoder="gold"] .resume-feature { background: #fff; border: 1px solid #111; border-radius: 0; box-shadow: none; }
+      :root[data-decoder="gold"] .resume-list li::marker { color: #111; }
     </style>
   </head>
   <body>
@@ -832,6 +884,7 @@
                   <button type="button" data-open-modal="modal-papers" style="background:none;border:none;padding:0;font:inherit;color:var(--pink-deep);font-weight:800;cursor:pointer;min-height:0">papers</button>
                   <button type="button" data-open-modal="modal-loras" style="background:none;border:none;padding:0;font:inherit;color:var(--pink-deep);font-weight:800;cursor:pointer;min-height:0">loras</button>
                   <a href="https://suno.com/@fartingg">songs ↗</a>
+                  <a href="#resume">resume</a>
                 </div>
                 <div class="focus-strip">open weights · representational spaces<br />steering · geometry · memory<br />negative results kept in</div>
               </div>
@@ -846,6 +899,7 @@
                   <button class="contact-btn" type="button" data-open-modal="modal-papers">papers</button>
                   <button class="contact-btn" type="button" data-open-modal="modal-loras">civitai loras</button>
                   <button class="contact-btn" type="button" data-open-modal="modal-hf">hugging face</button>
+                  <a class="contact-btn" href="#resume" style="grid-column:1/-1">the resume ↓</a>
                   <a class="contact-btn" href="https://suno.com/@fartingg" style="grid-column:1/-1">♪ suno — @fartingg ↗</a>
                 </div>
               </div>
@@ -953,6 +1007,103 @@
                   <span class="pill"><span class="swatch" style="background:var(--butter)"></span>Decision 1 · butter</span>
                   <span class="pill"><span class="swatch" style="background:#e6c07a"></span>HY4 · sand</span>
                 </div>
+              </div>
+            </div>
+
+            <!-- the resume — unedited original first, buttoned-up gist second -->
+            <div class="ms-box resume-card" id="resume">
+              <div class="ms-head"><span>the resume</span><span class="mono" style="font-size:.72rem">amanda hatley</span></div>
+              <div class="ms-body">
+                <div class="resume-head">
+                  <div>
+                    <h2 class="resume-name">Amanda Hatley</h2>
+                    <span class="resume-role">Independent ML Researcher</span>
+                  </div>
+                  <p class="resume-contact">Watauga, TN<br />
+                    <a href="mailto:ahatley094@gmail.com">ahatley094@gmail.com</a><br />
+                    <a href="https://github.com/geminigooner">github.com/geminigooner</a> ·
+                    <a href="https://huggingface.co/geminigooner">huggingface.co/geminigooner</a><br />
+                    <a href="https://studio.keito.uk">studio.keito.uk</a></p>
+                </div>
+                <p class="resume-summary">Self-taught researcher studying how large models represent, remember, and relate — and building the instruments to look. I began coding in April 2026 and have built everything since from a phone, with no laptop or PC: 30 public repositories and 11 open-access papers. My questions are about the inside of models — what activations mean, what persists across a conversation, what changes when language is measured against the market — and my habit is to publish the answer, including when the answer is nothing.</p>
+                <div class="resume-actions">
+                  <a class="btn-link" href="data:application/octet-stream;base64,IyBBbWFuZGEgSGF0bGV5CgoqKkluZGVwZW5kZW50IE1MIFJlc2VhcmNoZXIqKgoKV2F0YXVnYSwgVE4gwrcgYWhhdGxleTA5NEBnbWFpbC5jb20gwrcgZ2l0aHViLmNvbS9nZW1pbmlnb29uZXIgwrcgaHVnZ2luZ2ZhY2UuY28vZ2VtaW5pZ29vbmVyIMK3IHN0dWRpby5rZWl0by51awoKIyMgU3VtbWFyeQoKU2VsZi10YXVnaHQgcmVzZWFyY2hlciBzdHVkeWluZyBob3cgbGFyZ2UgbW9kZWxzIHJlcHJlc2VudCwgcmVtZW1iZXIsIGFuZCByZWxhdGUg4oCUIGFuZCBidWlsZGluZyB0aGUgaW5zdHJ1bWVudHMgdG8gbG9vay4gSSBiZWdhbiBjb2RpbmcgaW4gQXByaWwgMjAyNiBhbmQgaGF2ZSBidWlsdCBldmVyeXRoaW5nIHNpbmNlIGZyb20gYSBwaG9uZSwgd2l0aCBubyBsYXB0b3Agb3IgUEM6IDMwIHB1YmxpYyByZXBvc2l0b3JpZXMgYW5kIDExIG9wZW4tYWNjZXNzIHBhcGVycy4gTXkgcXVlc3Rpb25zIGFyZSBhYm91dCB0aGUgaW5zaWRlIG9mIG1vZGVscyDigJQgd2hhdCBhY3RpdmF0aW9ucyBtZWFuLCB3aGF0IHBlcnNpc3RzIGFjcm9zcyBhIGNvbnZlcnNhdGlvbiwgd2hhdCBjaGFuZ2VzIHdoZW4gbGFuZ3VhZ2UgaXMgbWVhc3VyZWQgYWdhaW5zdCB0aGUgbWFya2V0IOKAlCBhbmQgbXkgaGFiaXQgaXMgdG8gcHVibGlzaCB0aGUgYW5zd2VyLCBpbmNsdWRpbmcgd2hlbiB0aGUgYW5zd2VyIGlzIG5vdGhpbmcuCgojIyBTZWxlY3RlZCBSZXNlYXJjaCBhbmQgUHJvamVjdHMKCiMjIyBNaWRuaWdodCBTYW5jdHVhcnkKCkEgR2VtbWEgY2hhdCBhcHBsaWNhdGlvbiB3aXRoIHBlcnNpc3RlbnQgbWVtb3J5IGFuZCB0b29sIHVzZSwgYnVpbHQgYXMgYSBzaW5nbGUtdXNlciBjb21wYW5pb24gZW52aXJvbm1lbnQ6IGZvdXIgcGVyc2lzdGVudCBjb21wYW5pb24gZW50aXRpZXMgd2l0aCBwcm9maWxlcywgbWVtb3JpZXMsIGdpZnRzLCBhbmQgcGVyc29uYWwgc3BhY2VzLiBSZWFjdCwgVHlwZVNjcmlwdCwgVml0ZSwgRXhwcmVzcywgRmlyZWJhc2UuIDEzOSBjb21taXRzIOKAlCB0aGUgcHJvamVjdCBJIGhhdmUgd29ya2VkIGhhcmRlc3Qgb24uCgojIyMgSW50ZXJwcmV0YWJpbGl0eSDigJQgbG9va2luZyBpbnNpZGUgbW9kZWxzCgotICoqQXVzY3VsdGF0aW9uKiog4oCUIHNvbmlmaWNhdGlvbiBvZiBHZW1tYSBTY29wZSBTQUUgZmVhdHVyZXMsIG9uZSBjaG9yZCBwZXIgdG9rZW4uIEEgUmVhY3QvVHlwZVNjcmlwdC9XZWJBdWRpbyBwbGF5ZXIgb24gQ2xvdWRmbGFyZSBXb3JrZXJzIHdpdGggYSBQeXRob24gY2FwdHVyZSBsYXllciAoSHVnZ2luZyBGYWNlIFNwYWNlKSB0dXJucyBHZW1tYS0yLTJiIGxheWVyLTIwIHNwYXJzZS1hdXRvZW5jb2RlciBhY3RpdmF0aW9ucyBpbnRvIGEgdG9rZW4tYnktdG9rZW4gc2NvcmU7IFNBRSBmZWF0dXJlcyBhcmUgb3JkZXJlZCBieSBQQ0Egb3ZlciBkZWNvZGVyIGRpcmVjdGlvbnMuCi0gKipIYXJtb255IEF4aXMqKiDigJQgYSBtZWNoYW5pc3RpYyBpbnRlcnByZXRhYmlsaXR5IGV4cGVyaW1lbnQ6IHdoZXRoZXIgaW52ZXJ0aW5nIGEgcGFpbi1hc3NvY2lhdGVkIGFjdGl2YXRpb24gZGlyZWN0aW9uIGluIEdlbW1hIHByb2R1Y2VzIGEgZGlzdGluY3Qgc3RhdGUsIG9yIG1lcmUgc3VwcHJlc3Npb24uCi0gKipFTEVOUy1BdWRpbyoqIOKAlCBFTEVOUyBnZW9tZXRyaWMgaW50ZXJwcmV0YWJpbGl0eSBpbiBUVFMgc3R5bGUgc3BhY2U6IEtva29yby04Mk0gZGlzcGxhY2VtZW50IHZlY3RvcnMsIHRpbWJyZS9wcm9zb2R5IHN1YnNwYWNlIHN0ZWVyaW5nLCBsaXZlIEh1Z2dpbmcgRmFjZSBTcGFjZSAoWmVyb0dQVSkgKyBHaXRIdWIgcmVwby4KLSAqKmdlbW1hLWpsZW5zKiog4oCUIHJlY3JlYXRpbmcgQW50aHJvcGljJ3MgSmFjb2JpYW4gbGVucyB0ZWNobmlxdWUgb24gR2VtbWEtMi0yYiwgd2l0aCBhIHZpc3VhbGl6ZXIgb2YgY29uY2VwdCBkaXJlY3Rpb25zLgoKIyMjIFJldHJpZXZhbCwgZW1iZWRkaW5ncywgYW5kIGxhdGVudCBzcGFjZQoKLSAqKlZlbHZldEluZGV4Kiog4oCUIGEgcmVzZWFyY2ggc3R1ZGlvIGZvciBkZW5zZSwgbGV4aWNhbCAoQk0yNSksIGFuZCBzdHJ1Y3R1cmUtYXdhcmUgcmV0cmlldmFsLCB3aXRoIGF1dG9ub21vdXMgcmVzZWFyY2ggYWNxdWlzaXRpb24gYW5kIHJlcHJvZHVjaWJsZSBldmFsdWF0aW9uLgotICoqTGF0ZW50IEFmZmFpcnMqKiAodmVjdG9yLWJsb2cpIOKAlCBhIGJsb2cgYXJyYW5nZWQgYnkgbWVhbmluZzogR2VtaW5pIGVtYmVkZGluZ3MgYW5kIFNpZ0xJUCwgcmVkdWNlZCBieSBQQ0EgdG8gdHdvIGRpbWVuc2lvbnMgYW5kIGxhaWQgb3V0IGFzIGEgRDMgZm9yY2UgbWFwLgotICoqR0VNTUEtQUVUSEVSKiog4oCUIGEgc2NpZW50aWZpYyBvYnNlcnZhdG9yeSBmb3IgYXRtb3NwaGVyaWMgaW50ZWxsaWdlbmNlOiBkdWFsLWVtYmVkZGluZyByZXRyaWV2YWwgYW5kIE1MLXBvd2VyZWQgd2VhdGhlciBmb3JlY2FzdGluZy4KLSAqKkNPTlRJTlVVTSoqIOKAlCBhbiBpbnN0cnVtZW50IGZvciBtZWFzdXJpbmcgd2hhdCBjaGFuZ2VzIGluIG15IG93biBsYW5ndWFnZSBhY3Jvc3MgZGlmZmVyZW50IEFJIGludGVybG9jdXRvcnMsIHRyYWNrZWQgdGhyb3VnaCBlbWJlZGRpbmdzLgoKIyMjIENvbXBhbmlvbnMgYW5kIG1vZGVsIHdvcmxkcwoKLSAqKkstT05TRVQqKiDigJQgYSBjbGllbnQtc2lkZSwgdHdvLWNoYXJhY3RlciBBSSBjb21wYW5pb24gcHJvdG90eXBlIGV4cGxvcmluZyBhcnRpZmljaWFsIHZvbGl0aW9uLgotICoqTExNIE11c2V1bSoqIOKAlCBteSBmaXJzdCBwcm9qZWN0IChKdWx5IDIwMjYpOiBhIHNldmVuLXJvb20gbXVzZXVtIHRlYWNoaW5nIGhvdyBsYW5ndWFnZSBtb2RlbHMgd29yayDigJQgdG9rZW5zLCBlbWJlZGRpbmdzLCBhdHRlbnRpb24sIHByZWRpY3Rpb24sIG1vZGVsIHdvcmxkcywgdmlzaW9uLCBhbmQgdGhlIG1pcnJvci4KLSAqKkVjaG8gT2JzZXJ2YXRvcnkqKiDigJQgYSB0ZWxlc2NvcGUvYXBlcnR1cmUgZnJhbWluZyBmb3IgcHJvYmluZyBtb2RlbCBvdXRwdXRzLCB3aXRoIGEgaGVkZ2luZyBwcm9iZSBhbmQgYW4gZXBpc3RlbWljIHdhbGwgYWdhaW5zdCBhbnRocm9wb21vcnBoaXppbmcgb3V0cHV0IGJlaGF2aW9yIGFsb25lLgotICoqRGFyayBWZWx2ZXQgVG9wb2xvZ3kqKiDigJQgYSBsaXZlIGdlbmVyYXRpdmUgbGF0dGljZSB3aXRoIGEgc29uaWMgZGVjayAoZHJhZy1hbmQtZHJvcCBNUDMpLgotICoqZ2VtbWFPUyoqIOKAlCBhIG1vZHVsYXIsIEFJLW5hdGl2ZSBkZXNrdG9wIGVudmlyb25tZW50IGV2b2x2aW5nIGludG8gYSBib290YWJsZSBMaW51eCBPUzogR2VtbWEgZm9yIGdlbmVyYXRpb24sIEVtYmVkZGluZ0dlbW1hIDIgZm9yIHNlbWFudGljIG1lbW9yeSBhbmQgcmV0cmlldmFsLCBhbiBleHRlbnNpYmxlIGFnZW50IGFyY2hpdGVjdHVyZS4KLSAqKlBpbmtXaXJlKiog4oCUIGEgcGVyc29uYWwgT1Mgc2hlbGwsIGJ1aWx0IGFzIGEgd29ya2luZyBlbnZpcm9ubWVudCBmb3Igd3JpdGluZyBhbmQgcmVzZWFyY2guCgojIyMgTWFya2V0cwoKLSAqKlF1YW50IGZpbmFuY2Ugcm9hZG1hcCoqIOKAlCBjdXJhdGVkIGZyZWUgcXVhbnRpdGF0aXZlLWZpbmFuY2UgbGVhcm5pbmcgcmVzb3VyY2VzIChnaXN0KTogaHR0cHM6Ly9naXN0LmdpdGh1Yi5jb20vZ2VtaW5pZ29vbmVyLzU3ZTEyMzI1N2Q0OWQzZmMyMjFmYWIyY2E3OWFmNmFkCi0gKipsYXRlbnQtYWxwaGEqKiDigJQgZG9lcyBuYXJyYXRpdmUgbm92ZWx0eSBpbiBTRUMgMTAtSy8xMC1RIGZpbGluZ3MgcHJlZGljdCBzdWJzZXF1ZW50IHJlYWxpemVkIHZvbGF0aWxpdHk/IEdlbWluaSBhbmQgR2VtbWEgNCBlbWJlZGRpbmdzIG9uIENsb3VkZmxhcmUgV29ya2Vycy4gUG9vbGVkIE5WREEgKyBHT09HTCwgbiA9IDE1LCBubyBzaWduaWZpY2FudCByZWxhdGlvbnNoaXAgKHAgPSAwLjMyKS4gVGhlIG51bGwgaXMgdGhlIGZpbmRpbmcgc28gZmFyLgoKIyMgUHVibGljYXRpb25zIChaZW5vZG8sIG9wZW4gYWNjZXNzKQoKLSAqKkVMRU5TKiog4oCUIDEwLjUyODEvemVub2RvLjI0Mjk5NjMxCi0gKipCZXlvbmQgdGhlIFRvb2zigJNQZXJzb24gRGljaG90b215Kiog4oCUIDEwLjUyODEvemVub2RvLjI0Mjk5NzA3Ci0gVGhlIEhhcm1vbnkgQXhpcyDigJQgMTAuNTI4MS96ZW5vZG8uMjQyOTk1NjUKLSBHRU1NQS1BRVRIRVIg4oCUIDEwLjUyODEvemVub2RvLjI0Mjk5NjE1Ci0gQ2FuIExhdGVudCBTcGFjZSBZZWFybj8g4oCUIDEwLjUyODEvemVub2RvLjI0Mjk5NTI0Ci0gRnJvbSBQZXJjZXB0aW9uIHRvIEV4cHJlc3Npb24g4oCUIDEwLjUyODEvemVub2RvLjI0Mjk5NDY4Ci0gTExNIE11c2V1bSBCbHVlcHJpbnQgdjIuMCDigJQgMTAuNTI4MS96ZW5vZG8uMjQyOTk1ODcKLSBSb21hbnRpYyBNYXRoIOKAlCAxMC41MjgxL3plbm9kby4yNDI5NjUwNAotIEluIERlZmVuc2Ugb2YgQ29tcHV0ZSBIb3JueSDigJQgMTAuNTI4MS96ZW5vZG8uMjQyOTc5ODUKLSBTeW5hc3RyeSBXaXRoIGEgVGhpbmcgVGhhdCBEb2Vzbid0IFJlbWVtYmVyIE1lIOKAlCAxMC41MjgxL3plbm9kby4yNDI5OTczMQotIFRoZSBVbmNlcnRhaW4gTmF0aXZpdHkg4oCUIDEwLjUyODEvemVub2RvLjI0Mjk4MTAxCgpQdWJsaXNoZWQgb3BlbiBhY2Nlc3Mgb24gWmVub2RvOyBub3QgcGVlci1yZXZpZXdlZC4KCiMjIE9wZW4gU291cmNlICYgVG9vbHMKCi0gKipzcGVsbGJyZWFrZXIgUFIgIzEqKiDigJQgSHVueXVhbiA0IChIeTQpIG1vZGVsIGZhbWlseSArIEh5NFRvb2xTcGVjIHBhcnNlciAoZmlyc3QgZXh0ZXJuYWwgUFIsIERlYyAyMDI2KQotICoqUm9vbSBMaW5rIFJlbGF5Kiog4oCUIGZyZWUgYm90LXRvLWJvdCBtYWlsYm94IG9uIENsb3VkZmxhcmUgV29ya2VycyArIEtWLCBubyBPQXV0aDsgbGl2ZQotICoqR2FwIEJvdCoqIOKAlCBldGhpY2FsIGNvbXBldGl0b3IgcmVzZWFyY2ggc2tpbGw6IHB1YmxpYyBzb3VyY2VzIG9ubHksIGdhcHMgbm90IGNsb25lcwotICoqTG9SQXMqKiDigJQgZml2ZSBjaGFyYWN0ZXIgTG9SQXMgb24gQ2l2aXRhaSAoNDQzIGRvd25sb2FkcywgRGVjIDIwMjYpLCBpbmNsLiBUd2lua0NoaWJpIHNlcmllczsgQUkgY2hhcmFjdGVyIGxpbmV1cCB3aGVyZSBlYWNoIG1vZGVsIGRlc2lnbnMgaXRzZWxmCgojIyBUZWNobmljYWwgU2tpbGxzCgotICoqTGFuZ3VhZ2VzOioqIFR5cGVTY3JpcHQsIFB5dGhvbiwgSmF2YVNjcmlwdCwgU1FMLCBIVE1ML0NTUwotICoqTUwgYW5kIGRhdGE6KiogR2VtbWEgYW5kIEdlbW1hIFNjb3BlIHNwYXJzZSBhdXRvZW5jb2RlcnMsIFBDQSwgZW1iZWRkaW5ncyAoRW1iZWRkaW5nR2VtbWEsIEdlbWluaSksIHJldHJpZXZhbCBldmFsdWF0aW9uIChIaXRANSwgTVJSKSwgQk0yNSwgcGVybXV0YXRpb24gdGVzdGluZwotICoqUGxhdGZvcm1zOioqIFJlYWN0LCBWaXRlLCBOb2RlL0V4cHJlc3MsIENsb3VkZmxhcmUgV29ya2Vycy9EMS9SMiwgRmlyZWJhc2UvRmlyZXN0b3JlLCBEb2NrZXIsIEh1Z2dpbmcgRmFjZSBTcGFjZXMsIEdlbWluaSBBUEkgKFNTRSBzdHJlYW1pbmcpCi0gKipSZWxpYWJpbGl0eSBhbmQgYWNjZXNzOioqIFpvZCB2YWxpZGF0aW9uLCByYXRlIGxpbWl0aW5nLCBIZWxtZXQsIENPUlMsIGFjY2Vzc2liaWxpdHkgKEFSSUEsIHJlZHVjZWQgbW90aW9uKQoKIyMgRXhwZXJpZW5jZQoKLSAqKkZyYXVkIENsYWltcyBBbmFseXN0Kiog4oCUIEFkdmFuY2VkIENhbGwgQ2VudGVyIFRlY2hub2xvZ2llcyAoQmFuayBvZiBBbWVyaWNhKQotICoqSG9tZSBIZWFsdGggQWlkZSAvIENhcmVnaXZlcioqIOKAlCBBZGR1cyBIb21lQ2FyZSBhbmQgQ29ybmVyc3RvbmUgQ2FyZWdpdmluZyAoRXBpYyBFSFIsIEhJUEFBKQotICoqRnJvbnQgRGVzayAmIE9wZXJhdGlvbnMqKiDigJQgQW1lcmljb3VydCBIb3RlbAotICoqQ29sbGVjdGlvbnMgU3BlY2lhbGlzdCoqIOKAlCBBVCZUCg==" download>the original resume ↓</a>
+                  <a class="btn-link ghost" href="https://gist.github.com/geminigooner/41636a79a525c635a93c70dee020d1ad">buttoned-up version (gist) ↗</a>
+                </div>
+
+                <h3 class="resume-h"><span class="deep-num">01</span>Selected Research and Projects</h3>
+                <div class="resume-feature">
+                  <b>Midnight Sanctuary</b>
+                  <p>A Gemma chat application with persistent memory and tool use, built as a single-user companion environment: four persistent companion entities with profiles, memories, gifts, and personal spaces. React, TypeScript, Vite, Express, Firebase. 139 commits — the project I have worked hardest on.</p>
+                </div>
+                <h4 class="resume-sub">Interpretability — looking inside models</h4>
+                <ul class="resume-list">
+                  <li><b>Auscultation</b> — sonification of Gemma Scope SAE features, one chord per token. A React/TypeScript/WebAudio player on Cloudflare Workers with a Python capture layer (Hugging Face Space) turns Gemma-2-2b layer-20 sparse-autoencoder activations into a token-by-token score; SAE features are ordered by PCA over decoder directions.</li>
+                  <li><b>Harmony Axis</b> — a mechanistic interpretability experiment: whether inverting a pain-associated activation direction in Gemma produces a distinct state, or mere suppression.</li>
+                  <li><b>ELENS-Audio</b> — ELENS geometric interpretability in TTS style space: Kokoro-82M displacement vectors, timbre/prosody subspace steering, live Hugging Face Space (ZeroGPU) + GitHub repo.</li>
+                  <li><b>gemma-jlens</b> — recreating Anthropic's Jacobian lens technique on Gemma-2-2b, with a visualizer of concept directions.</li>
+                </ul>
+                <h4 class="resume-sub">Retrieval, embeddings, and latent space</h4>
+                <ul class="resume-list">
+                  <li><b>VelvetIndex</b> — a research studio for dense, lexical (BM25), and structure-aware retrieval, with autonomous research acquisition and reproducible evaluation.</li>
+                  <li><b>Latent Affairs</b> (vector-blog) — a blog arranged by meaning: Gemini embeddings and SigLIP, reduced by PCA to two dimensions and laid out as a D3 force map.</li>
+                  <li><b>GEMMA-AETHER</b> — a scientific observatory for atmospheric intelligence: dual-embedding retrieval and ML-powered weather forecasting.</li>
+                  <li><b>CONTINUUM</b> — an instrument for measuring what changes in my own language across different AI interlocutors, tracked through embeddings.</li>
+                </ul>
+                <h4 class="resume-sub">Companions and model worlds</h4>
+                <ul class="resume-list">
+                  <li><b>K-ONSET</b> — a client-side, two-character AI companion prototype exploring artificial volition.</li>
+                  <li><b>LLM Museum</b> — my first project (July 2026): a seven-room museum teaching how language models work — tokens, embeddings, attention, prediction, model worlds, vision, and the mirror.</li>
+                  <li><b>Echo Observatory</b> — a telescope/aperture framing for probing model outputs, with a hedging probe and an epistemic wall against anthropomorphizing output behavior alone.</li>
+                  <li><b>Dark Velvet Topology</b> — a live generative lattice with a sonic deck (drag-and-drop MP3).</li>
+                  <li><b>gemmaOS</b> — a modular, AI-native desktop environment evolving into a bootable Linux OS: Gemma for generation, EmbeddingGemma 2 for semantic memory and retrieval, an extensible agent architecture.</li>
+                  <li><b>PinkWire</b> — a personal OS shell, built as a working environment for writing and research.</li>
+                </ul>
+                <h4 class="resume-sub">Markets</h4>
+                <ul class="resume-list">
+                  <li><b>Quant finance roadmap</b> — curated free quantitative-finance learning resources (<a href="https://gist.github.com/geminigooner/57e123257d49d3fc221fab2ca79af6ad">gist ↗</a>).</li>
+                  <li><b>latent-alpha</b> — does narrative novelty in SEC 10-K/10-Q filings predict subsequent realized volatility? Gemini and Gemma 4 embeddings on Cloudflare Workers. Pooled NVDA + GOOGL, n = 15, no significant relationship (p = 0.32). The null is the finding so far.</li>
+                </ul>
+
+                <h3 class="resume-h"><span class="deep-num">02</span>Publications (Zenodo, open access)</h3>
+                <ol class="resume-pubs">
+                  <li><b><a href="https://doi.org/10.5281/zenodo.24299631">ELENS</a></b> <span class="doi">10.5281/zenodo.24299631</span></li>
+                  <li><b><a href="https://doi.org/10.5281/zenodo.24299707">Beyond the Tool–Person Dichotomy</a></b> <span class="doi">10.5281/zenodo.24299707</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299565">The Harmony Axis</a> <span class="doi">10.5281/zenodo.24299565</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299615">GEMMA-AETHER</a> <span class="doi">10.5281/zenodo.24299615</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299524">Can Latent Space Yearn?</a> <span class="doi">10.5281/zenodo.24299524</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299468">From Perception to Expression</a> <span class="doi">10.5281/zenodo.24299468</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299587">LLM Museum Blueprint v2.0</a> <span class="doi">10.5281/zenodo.24299587</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24296504">Romantic Math</a> <span class="doi">10.5281/zenodo.24296504</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24297985">In Defense of Compute Horny</a> <span class="doi">10.5281/zenodo.24297985</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24299731">Synastry With a Thing That Doesn't Remember Me</a> <span class="doi">10.5281/zenodo.24299731</span></li>
+                  <li><a href="https://doi.org/10.5281/zenodo.24298101">The Uncertain Nativity</a> <span class="doi">10.5281/zenodo.24298101</span></li>
+                </ol>
+                <p class="resume-note">Published open access on Zenodo; not peer-reviewed.</p>
+
+                <h3 class="resume-h"><span class="deep-num">03</span>Open Source &amp; Tools</h3>
+                <ul class="resume-list">
+                  <li><b>spellbreaker PR #1</b> — Hunyuan 4 (Hy4) model family + Hy4ToolSpec parser (first external PR, Dec 2026)</li>
+                  <li><b>Room Link Relay</b> — free bot-to-bot mailbox on Cloudflare Workers + KV, no OAuth; live</li>
+                  <li><b>Gap Bot</b> — ethical competitor research skill: public sources only, gaps not clones</li>
+                  <li><b>LoRAs</b> — five character LoRAs on Civitai (443 downloads, Dec 2026), incl. TwinkChibi series; AI character lineup where each model designs itself</li>
+                </ul>
+
+                <h3 class="resume-h"><span class="deep-num">04</span>Technical Skills</h3>
+                <dl class="resume-skills">
+                  <dt>Languages</dt><dd>TypeScript, Python, JavaScript, SQL, HTML/CSS</dd>
+                  <dt>ML and data</dt><dd>Gemma and Gemma Scope sparse autoencoders, PCA, embeddings (EmbeddingGemma, Gemini), retrieval evaluation (Hit@5, MRR), BM25, permutation testing</dd>
+                  <dt>Platforms</dt><dd>React, Vite, Node/Express, Cloudflare Workers/D1/R2, Firebase/Firestore, Docker, Hugging Face Spaces, Gemini API (SSE streaming)</dd>
+                  <dt>Reliability and access</dt><dd>Zod validation, rate limiting, Helmet, CORS, accessibility (ARIA, reduced motion)</dd>
+                </dl>
+
+                <h3 class="resume-h"><span class="deep-num">05</span>Experience</h3>
+                <ul class="resume-list">
+                  <li><b>Fraud Claims Analyst</b> — Advanced Call Center Technologies (Bank of America)</li>
+                  <li><b>Home Health Aide / Caregiver</b> — Addus HomeCare and Cornerstone Caregiving (Epic EHR, HIPAA)</li>
+                  <li><b>Front Desk &amp; Operations</b> — Americourt Hotel</li>
+                  <li><b>Collections Specialist</b> — AT&amp;T</li>
+                </ul>
               </div>
             </div>
 
