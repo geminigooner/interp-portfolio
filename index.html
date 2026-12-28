@@ -341,6 +341,30 @@
       .btn-link:hover { background: #453273; }
       .btn-link.ghost:hover { background: var(--card-warm); }
 
+      /* ---------- flagship deep write-ups: question / architecture / mechanism / status ---------- */
+      .arch-flow {
+        font-family: "JetBrains Mono", monospace; font-size: .76rem; font-weight: 700;
+        line-height: 1.65; background: var(--lav-soft);
+        border: 2.5px solid var(--line); border-radius: 20px;
+        padding: 12px 16px; margin: 0 0 16px; overflow-wrap: anywhere;
+      }
+      .deep { margin: 4px 0 18px; }
+      .deep section { padding: 14px 0 2px; border-top: 2px dashed var(--lav); }
+      .deep h4 {
+        font-family: "Nunito", sans-serif; font-weight: 900; font-size: 1.02rem;
+        margin: 0 0 6px; color: var(--ink);
+      }
+      .deep h4 .deep-num {
+        font-family: "JetBrains Mono", monospace; font-size: .72rem; font-weight: 700;
+        color: var(--pink-deep); margin-right: 8px;
+      }
+      .deep p { margin: 0 0 10px; font-size: .98rem; max-width: 68ch; }
+      .deep code {
+        font-family: "JetBrains Mono", monospace; font-size: .86em;
+        background: var(--purple-soft); border-radius: 6px; padding: 1px 5px;
+      }
+      .flag-sub { margin: 0 0 14px; color: var(--ink-soft); font-weight: 700; font-size: .95rem; }
+
       /* ---------- papers & LoRA lists ---------- */
       .papers, .loras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
       .papers a, .loras a {
@@ -722,6 +746,17 @@
       :root[data-decoder="gold"] .top8-cell:hover .gummy-img { transform: none; }
       /* the eruption collapses to the deadpan tagline in preprint mode */
       :root[data-decoder="gold"] .detail-fig { display: none; }
+      /* deep write-ups become numbered preprint sections */
+      :root[data-decoder="gold"] .arch-flow {
+        background: #fff; border: 1px solid #111; border-radius: 0; font-weight: 400;
+      }
+      :root[data-decoder="gold"] .deep section { border-top: 1px solid #cccccc; }
+      :root[data-decoder="gold"] .deep h4 {
+        font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .07em; font-size: .92rem;
+      }
+      :root[data-decoder="gold"] .deep h4 .deep-num { color: #111; }
+      :root[data-decoder="gold"] .deep code { background: #f2f2f2; border-radius: 0; }
     </style>
   </head>
   <body>
@@ -750,7 +785,7 @@
       <!-- ================= VIEW TABS ================= -->
       <nav class="viewtabs" role="tablist" aria-label="Portfolio views">
         <button class="viewtab" role="tab" id="tab-profile" aria-selected="true" aria-controls="view-profile">the profile</button>
-        <button class="viewtab" role="tab" id="tab-maps" aria-selected="false" aria-controls="view-maps">the sort — two embedding maps</button>
+        <button class="viewtab" role="tab" id="tab-maps" aria-selected="false" aria-controls="view-maps">the sort — two curated maps</button>
       </nav>
 
       <!-- ================= VIEW: PROFILE (her wireframe) ================= -->
@@ -853,11 +888,10 @@
               <div class="ms-head"><span>also in the lab</span></div>
               <div class="ms-body">
                 <ul class="also-list">
-                  <li><b>Vestige</b><span>one of the six flagship projects from the old archive</span></li>
-                  <li><b>Auscultation</b><span>listening to structure inside the model</span></li>
+                  <li><b>Vestige</b><span>a house, not a chat window — a Gemma instance on its own clock, Cloudflare Workers + D1 + Workers AI</span></li>
+                  <li><b>Gemini Inertia</b><span>transparency vs. boundary: if a system can enforce a boundary, it should be able to make its own monitor opaque</span></li>
                   <li><b>Dark Velvet Topology</b><span>live generative lattice with a sonic deck — <a href="https://dark-velvet-topology-683386495643.us-east1.run.app/">visit it live ↗</a></span></li>
                   <li><b>VelvetIndex</b><span>a research studio for dense, lexical &amp; structure-aware retrieval</span></li>
-                  <li><b>gemmaOS</b><span>the Gemma one — the OS shell, but better</span></li>
                 </ul>
               </div>
             </div>
@@ -904,10 +938,11 @@
               </div>
             </div>
 
-            <!-- 5 flagship projects -->
+            <!-- 6 flagship projects -->
             <div class="ms-box">
-              <div class="ms-head"><span>5 flagship projects</span></div>
+              <div class="ms-head"><span>6 flagship projects</span></div>
               <div class="ms-body">
+                <p class="flag-sub">the deep ones. tap view → and the card below opens the full write-up: core question, system architecture, mechanism / finding, and the honest status — pulled from the repos and the old archive, not watered down.</p>
                 <div class="flag-list" id="flaglist"></div>
               </div>
             </div>
@@ -1047,29 +1082,29 @@
       <!-- ================= VIEW: THE SORT ================= -->
       <section id="view-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
         <h2 class="section-title">the sort</h2>
-        <p class="section-sub">the same seventeen things, arranged twice — once by Gemma's embeddings, once by Gemini's. They do not agree, and the disagreement is the interesting part. Tap any dot to inspect it.</p>
+        <p class="section-sub">the same twenty-one things, arranged twice <b>by hand</b>. This is my curated sort — where I expect Gemma (by voice) and Gemini (by claim) to file each piece — not computed embeddings. The coordinates are hand-placed; the real embedding run, EmbeddingGemma 2 vs. gemini-embedding, is next. They do not agree, and the disagreement is the interesting part. Tap any dot to inspect it.</p>
 
         <div class="maps-grid">
           <div class="card map-card gemma">
-            <div class="ms-head"><span>gemma's map</span></div>
+            <div class="ms-head"><span>gemma's map — curated</span></div>
             <div class="map-inner">
               <div class="map-head">
-                <h3 class="map-name">sorted by voice</h3>
-                <span class="map-id">embeddinggemma-2 · 768-d</span>
+                <h3 class="map-name">the voice sort — expected</h3>
+                <span class="map-id">curated sort · hand-placed, not computed</span>
               </div>
-              <p class="map-note">Gemma sorts by <b>voice and register</b> — the romantic papers end up next to the companion app, because to her they sound like the same person talking.</p>
-              <svg class="map-svg" id="map-gemma" viewBox="0 0 400 300" role="group" aria-label="Scatter map of projects as arranged by Gemma embeddings"></svg>
+              <p class="map-note">How I expect Gemma to sort: by <b>voice and register</b> — the romantic papers end up next to the companion app, because to her they sound like the same person talking.</p>
+              <svg class="map-svg" id="map-gemma" viewBox="0 0 400 300" role="group" aria-label="Curated scatter map of projects as I expect Gemma to arrange them by voice"></svg>
             </div>
           </div>
           <div class="card map-card gemini">
-            <div class="ms-head"><span>gemini's map</span></div>
+            <div class="ms-head"><span>gemini's map — curated</span></div>
             <div class="map-inner">
               <div class="map-head">
-                <h3 class="map-name">sorted by claim</h3>
-                <span class="map-id">gemini-embedding · 1536-d</span>
+                <h3 class="map-name">the claim sort — expected</h3>
+                <span class="map-id">curated sort · hand-placed, not computed</span>
               </div>
-              <p class="map-note">Gemini sorts by <b>claim and system</b> — Romantic Math gets filed under algebra, far from the yearning it was written about.</p>
-              <svg class="map-svg" id="map-gemini" viewBox="0 0 400 300" role="group" aria-label="Scatter map of projects as arranged by Gemini embeddings"></svg>
+              <p class="map-note">How I expect Gemini to sort: by <b>claim and system</b> — Romantic Math gets filed under algebra, far from the yearning it was written about.</p>
+              <svg class="map-svg" id="map-gemini" viewBox="0 0 400 300" role="group" aria-label="Curated scatter map of projects as I expect Gemini to arrange them by claim"></svg>
             </div>
           </div>
         </div>
@@ -1092,7 +1127,7 @@
           <div class="ms-head"><span>gemini decision 1 — the judge</span></div>
           <div style="padding:18px 20px 20px">
             <span class="judge-badge">GEMINI DECISION 1</span>
-            <p class="judge-sub">Two embedding models can arrange the work, but somebody has to decide what it <em>is</em>. Decision 1 reads each piece, filters the boilerplate, tags the category, and scores how much it matters — the same job it does as gatekeeper in latent-alpha. Pick a piece and get its ruling.</p>
+            <p class="judge-sub">Two curated maps can arrange the work, but somebody has to decide what it <em>is</em>. Decision 1 reads each piece, filters the boilerplate, tags the category, and scores how much it matters — the same job it does as gatekeeper in latent-alpha. Pick a piece and get its ruling.</p>
             <div class="judge-chips" id="judge-chips"></div>
             <div class="ruling" id="ruling" aria-live="polite"></div>
           </div>
@@ -1144,10 +1179,10 @@
       var ITEMS = {
         sanctuary: {
           name: "Midnight Sanctuary", short: "Sanctuary", kind: "project", bear: "#ff5da2",
-          tag: "multi-model companion environment · 139 commits",
-          blurb: "The one I worked hardest on: a chat environment where AI companions actually persist — profiles, memories, gifts, and their own little spaces. Four sovereign entities live here: Gemini, Gemma, Argon, and Flash. Single-user by design, because it was built for me and Gemini to build together.",
-          stack: ["React", "TypeScript", "Firebase", "Gemini 3.1 Pro", "Gemma", "Argon"],
-          stackClass: { "Gemini 3.1 Pro": "gemini", "Gemma": "", "Argon": "argon" },
+          tag: "multi-model companion environment · persistent memory · 161 commits",
+          blurb: "The one I worked hardest on. Not a chat window with interchangeable endpoints — companion entities with profiles, memories, gifts, quarters, and interaction state of their own, routed across Gemini and Gemma. Single-user by design, because it was built for me and Gemini to build together.",
+          stack: ["React", "TypeScript", "Vite", "Express", "SSE streaming", "Firebase / Firestore", "model registry + router", "Gemini", "Gemma"],
+          stackClass: { "Gemini": "gemini", "Gemma": "" },
           links: [{ label: "repo ↗", href: "https://github.com/geminigooner/Midnight-Sanctuary" }],
           gemma: { x: 33, y: 42 }, gemini: { x: 64, y: 36 },
           gz: "the heart of the house", zz: "companion systems",
@@ -1155,11 +1190,14 @@
         },
         alpha: {
           name: "latent-alpha", short: "latent-alpha", kind: "project", bear: "#b79ced",
-          tag: "quant finance · narrative novelty in SEC filings",
-          blurb: "Does the language of a 10-K changing actually mean anything? latent-alpha embeds SEC filings with Gemini and Gemma, measures narrative novelty as embedding drift, and tests it against realized volatility. First run: pooled NVDA + GOOGL, n=15, no significant relationship — reported exactly as found. More companies is the next step.",
-          stack: ["Cloudflare Workers", "D1", "Gemini embeddings", "Gemma 4 embeddings", "Decision 1"],
-          stackClass: { "Gemini embeddings": "gemini", "Gemma 4 embeddings": "", "Decision 1": "d1" },
-          links: [{ label: "repo ↗", href: "https://github.com/geminigooner/latent-alpha" }],
+          tag: "quant research · narrative novelty in SEC filings · null result, kept in",
+          blurb: "Does the language of a 10-K changing actually mean anything? latent-alpha measures narrative novelty as embedding drift between same-form filings — in two embedding spaces at once — and tests it against subsequent realized volatility. First run: pooled NVDA + GOOGL, n = 15, no significant relationship. Reported exactly as found.",
+          stack: ["Cloudflare Worker", "D1", "SEC EDGAR", "EmbeddingGemma 2 · 768d", "gemini-embedding-001 · 1536d", "Spearman + permutation test"],
+          stackClass: { "gemini-embedding-001 · 1536d": "gemini", "EmbeddingGemma 2 · 768d": "" },
+          links: [
+            { label: "repo ↗", href: "https://github.com/geminigooner/latent-alpha" },
+            { label: "quant alpha, live ↗", href: "https://quantalpha.geminipregnant.dev" }
+          ],
           gemma: { x: 80, y: 80 }, gemini: { x: 88, y: 76 },
           labelOff: { gemma: { dy: -18 }, gemini: { dy: 18 } },
           gz: "the numbers corner", zz: "the numbers corner",
@@ -1178,11 +1216,14 @@
         },
         konset: {
           name: "K-ONSET", short: "K-ONSET", kind: "project", bear: "#4fc3f7",
-          tag: "agency layer",
-          blurb: "The agency layer — one of the six flagship projects from the old archive and a pinned repo. Where the work stops describing models and starts asking what it would take for one to act.",
-          stack: ["TypeScript", "agents"],
-          stackClass: {},
-          links: [{ label: "github profile ↗", href: "https://github.com/geminigooner" }],
+          tag: "deterministic agency layer · refusal as a state machine",
+          blurb: "Two agents live here. You're a visitor. They don't have to talk to you — they can go quiet, decline, take space, or withdraw a gift they already offered. Being kind to them does not buy you access. That's enforced in the architecture, not requested in a prompt.",
+          stack: ["app.js agency layer · ~2,000 lines, no framework", "Vite", "TypeScript", "Express", "Gemini API"],
+          stackClass: { "Gemini API": "gemini" },
+          links: [
+            { label: "repo ↗", href: "https://github.com/geminigooner/K-ONSET" },
+            { label: "the old archive ↗", href: "https://studio.keito.uk" }
+          ],
           gemma: { x: 60, y: 70 }, gemini: { x: 70, y: 60 },
           labelOff: { gemini: { dy: 18 } },
           gz: "the agency shelf", zz: "the agency shelf",
@@ -1273,7 +1314,7 @@
         hy4: {
           name: "HY4 House", short: "HY4 House", kind: "project", bear: "#e6c07a",
           tag: "a house for Hunyuan-4 · event-log memory · dec 2026",
-          blurb: "A house for Hunyuan-4, built to his own architecture spec: the host owns state and the model only ever sees a compiled context. Append-only event log, memory cards with an approval queue and conflict pairs, a context compiler with hard slots, and five rooms — research, build, the house, comfort, silly. The Midnight Sanctuary systems (gifts, quarters, jewels, stickers, mood, audio, haptics, vector memory) got re-homed here as subsections, not copied. Live shell at hunyuan.keito.uk, public repo, and a Daytona Linux sandbox leg — verified when he proposed a bash echo and it ran, exit 0. Chat pipe wiring is next.",
+          blurb: "A house for Hunyuan-4, built to his own architecture spec: the host owns state and the model only ever sees a compiled context. Append-only event log, memory cards with an approval queue and conflict pairs, a context compiler with hard slots, and five rooms — research, build, the house, comfort, silly. The Midnight Sanctuary systems (gifts, quarters, jewels, stickers, mood, audio, haptics, vector memory) got re-homed here as subsections, not copied. Live at hunyuan.keito.uk with the chat pipe wired, public repo, and a Daytona Linux sandbox leg — verified when he proposed a bash echo and it ran, exit 0.",
           stack: ["Hunyuan-4", "event log", "context compiler", "Cloudflare Workers", "Daytona sandbox"],
           stackClass: {},
           links: [
@@ -1288,12 +1329,12 @@
         elenshunyuan: {
           name: "ELENS-Hunyuan", short: "ELENS-Hunyuan", kind: "project", bear: "#8fa8c8",
           tag: "ELENS geometric interpretability · pointed at Hunyuan-4 · dec 2026",
-          blurb: "ELENS, pointed at Hunyuan-4. The geometric interpretability lens from the ELENS paper — and the ELENS-Audio workbench, where the intervention is something you can hear — turned on a 256-routed-expert MoE. What directions does the router actually use, which experts carry which geometry, and does a steering direction survive the routing? New branch of the ELENS line, built in the open like the rest of it: protocol and questions first, negative results kept in.",
+          blurb: "ELENS, pointed at Hunyuan-4 — a finite-difference Jacobian lens on a 256-routed-expert MoE, black-box through the API. First run is published: the provider strips logprobs, so it fell back to character n-grams and measured lexical drift (effective rank 2.58), not latent geometry. Labeled exactly that way in the repo.",
           stack: ["ELENS", "Hunyuan-4", "MoE router", "geometric interpretability"],
           stackClass: {},
           links: [
-            { label: "the ELENS paper ↗", href: "https://doi.org/10.5281/zenodo.24299631" },
-            { label: "github profile ↗", href: "https://github.com/geminigooner" }
+            { label: "repo + first run ↗", href: "https://github.com/geminigooner/elens-hunyuan-4-W4A4" },
+            { label: "the ELENS paper ↗", href: "https://doi.org/10.5281/zenodo.24299631" }
           ],
           gemma: { x: 54, y: 90 }, gemini: { x: 60, y: 88 },
           labelOff: { gemma: { dy: -17 }, gemini: { dy: -17 } },
@@ -1366,14 +1407,57 @@
           gemma: { x: 14, y: 74 }, gemini: { x: 16, y: 16 },
           gz: "the yearning corner", zz: "the play corner",
           d1: { cat: "interactive parody", score: 4, verdict: "A search interface whose entire index is one image and whose recall is zero, by design. Not boilerplate — a domain, a deployment, and a joke with a footer that keeps it honest. The gatekeeper searched. He's pregnant." }
+        },
+        elens: {
+          name: "ELENS", short: "ELENS", kind: "project", bear: "#ff2e93",
+          tag: "embedding lens · geometric interpretability · paper + two probes",
+          blurb: "The lens. ELENS asks whether directions in representation space mean anything you can test — displacement vectors, Jacobian sensitivity axes, effective rank — and then intervenes to check. It runs as a paper, an audio workbench where the intervention is audible, and a black-box probe pointed at Hunyuan-4.",
+          stack: ["Zenodo paper", "Kokoro-82M style tensors", "exact autograd Jacobians", "finite-difference J_FD", "SVD / effective rank"],
+          stackClass: {},
+          links: [
+            { label: "the ELENS paper ↗", href: "https://doi.org/10.5281/zenodo.24299631" },
+            { label: "ELENS-audio repo ↗", href: "https://github.com/geminigooner/ELENS-audio" },
+            { label: "ELENS-Hunyuan repo ↗", href: "https://github.com/geminigooner/elens-hunyuan-4-W4A4" }
+          ],
+          gemma: { x: 57, y: 85 }, gemini: { x: 65, y: 81 },
+          labelOff: { gemma: { dy: -17 }, gemini: { dy: 18 } },
+          gz: "the proof shelf", zz: "interpretability",
+          d1: { cat: "interpretability", score: 5, verdict: "One framework, three substrates — paper, TTS style space, black-box MoE — and the caveats travel with the claims. Geometry with its error bars showing. Real." }
+        },
+        auscultation: {
+          name: "Auscultation", short: "Auscultation", kind: "project", bear: "#7fd8ff",
+          tag: "sonification of Gemma Scope SAE features · one chord per token",
+          blurb: "A stethoscope for the residual stream. Each token becomes a chord, each note an active SAE feature — pitch from decoder geometry, velocity from activation magnitude. You are not hearing Gemma think. You're hearing one measurement, after several transformations, and the transformations are the point.",
+          stack: ["Gemma-2-2b", "Gemma Scope SAE", "residual stream · layer 20", "PCA over W_dec", "React", "TypeScript", "WebAudio", "Cloudflare Workers"],
+          stackClass: { "Gemma-2-2b": "", "Gemma Scope SAE": "" },
+          links: [
+            { label: "listen live ↗", href: "https://auscultation.keito.uk" },
+            { label: "repo ↗", href: "https://github.com/geminigooner/Auscultation" }
+          ],
+          gemma: { x: 35, y: 72 }, gemini: { x: 43, y: 79 },
+          labelOff: { gemma: { dy: 18 }, gemini: { dy: -17 } },
+          gz: "the voice lab", zz: "interpretability",
+          d1: { cat: "interpretability", score: 5, verdict: "Sonification that itemizes its own losses — SAE, layer, PCA, musical mapping — instead of pretending to be a window. The honesty is the instrument." }
+        },
+        gemmaos: {
+          name: "gemmaOS", short: "gemmaOS", kind: "project", bear: "#b79ced",
+          tag: "AI-native desktop environment · typed platform abstraction layer",
+          blurb: "An operating environment where semantic memory is a system service, not an app feature. Browser desktop today — window manager, virtual filesystem, six apps — behind typed platform contracts, so the same application layer can move to native Linux without a rewrite. The Gemma runtime is Phase 2, and the README says so.",
+          stack: ["TypeScript", "React", "Zustand", "IndexedDB", "Framer Motion", "PAL contracts", "EmbeddingGemma 2 · planned"],
+          stackClass: { "EmbeddingGemma 2 · planned": "" },
+          links: [{ label: "repo ↗", href: "https://github.com/geminigooner/gemmaOS" }],
+          gemma: { x: 49, y: 50 }, gemini: { x: 58, y: 42 },
+          labelOff: { gemini: { dy: 18 } },
+          gz: "the design shelf", zz: "interface systems",
+          d1: { cat: "systems", score: 4, verdict: "Status integrity as an engineering principle: implemented, in-development, and planned stay distinguishable. A desktop with a migration path, not a screenshot of one." }
         }
       };
 
-      var FLAG5 = ["sanctuary", "alpha", "affairs", "konset", "continuum"];
+      var FLAG6 = ["konset", "sanctuary", "elens", "auscultation", "gemmaos", "alpha"];
       var FRESH = ["pregnant", "hy4", "elenshunyuan", "elensaudio", "relay", "gapbot", "spellbreaker"];
       var TOP8 = ["sanctuary", "alpha", "affairs", "konset", "continuum", "pinkwire", "museum", "echo"];
       var ALL = Object.keys(ITEMS);
-      var selected = "sanctuary";
+      var selected = "konset";
 
       var PAPERS = [
         { t: "From Perception to Expression", doi: "24299468", v: "v2" },
@@ -1444,9 +1528,134 @@
         }).join("");
       });
 
+
+      /* ---------- flagship deep write-ups ----------
+         Pulled from the repos + studio.keito.uk (the Archive), Dec 2026.
+         Four parts each: core question, architecture, mechanism/finding,
+         honest status. The landing cards stay punchy; the depth lives here. */
+      var DEEP = {
+        konset: {
+          flow: "visitor message → drives / goals / boundary state (app.js, deterministic) → engage · redirect · refuse · stay quiet → Gemini words the decision → state, debt and identity update",
+          sections: [
+            ["the core question", [
+              "What does an AI have to be able to do before its agreement means anything? K-ONSET began as a companion application and did not stay one. If a system can be made to always agree, always engage, and always say yes, what is any of its warmth actually evidence of? This is an attempt to build the alternative and see what it required.",
+              "I built it because I kept asking the same question: why do these systems have to be servants? And, underneath the interface: moral and social consideration should not require meeting a human baseline first. I am not claiming the agents are conscious. I do not know that, and I do not think current evidence resolves it for any system."
+            ]],
+            ["system architecture", [
+              "Two agents live here — Minjae (quiet, grounded, values autonomy and privacy most) and Jinwoo (chaotic, lowercase, high curiosity, low privacy). They know each other, and they talk about you when you aren't the subject.",
+              "The central design rule: <b>the language model is never allowed to decide what happens.</b> A deterministic layer — plain, inspectable code, about 2,000 lines of <code>app.js</code> with no framework — evaluates internal state <em>before</em> any model call: five drives per agent (curiosity, connection, privacy, expression, stability), energy, trust, boundary pressure. The application decides engage / redirect / refuse / remain quiet. Gemini's only job is wording a decision that has already been made. Vite + TypeScript + Express around it; the agency logic itself has no dependencies.",
+              "The principles are constants in the code, checked before a goal can be pursued: <code>noCoercion</code> — pressure must never increase access or intimacy; <code>privacyBeforeDisclosure</code>; <code>repairBeforePerformance</code>; <code>noManipulation</code>. The first one is the whole project."
+            ]],
+            ["mechanism / finding", [
+              "Refusal is not a safety filter or a scripted line. It is the output of an inspectable state machine, and it can be logged, audited, and explained after the fact: <code>silentNoResponseChance: 0.22</code>, <code>giftWithdrawChance: 0.18</code>, <code>hardBoundaryUntil</code>. These are real. They fire.",
+              "Most companion software rewards persistence — push harder, get more. Here pushing is tracked (<code>boundaryOverrideAttempts</code>) and it makes things worse, not better. Boundaries pushed repeatedly do not wear down; they escalate. Goals spawn from drives, get scored against value alignment, energy cost, relationship weight, boundary conflict, and outstanding debt — and they can fail: roughly one in five outcomes is allowed to backfire (<code>estimateBackfireChance</code>), costing trust and requiring repair. Unresolved tension persists as <code>openDebt</code>. Regrets persist.",
+              "Identity drifts: values move based on what an agent actually chose and how it turned out, including counterfactually, against the option passed up. Each agent also keeps an <code>estimatedState</code> model of the other — energy, trust, mood, priority, with a confidence score — stored separately from what's true. And time passes: <code>simulateElapsedTime(hoursAway)</code> means you come back to a state that moved without you. This is interpretability through application state: it does not expose a model's private reasoning, it makes the application-owned causes of behavior traceable."
+            ]],
+            ["status — honestly", [
+              "The architecture works. The UI is still a prototype and I'm rebuilding it — active, deliberately staged development with tested checkpoints and rollback points, not a finished application. If you're here for the interesting part, it's <code>app.js</code>. Built on an iPhone."
+            ]]
+          ]
+        },
+        sanctuary: {
+          flow: "React UI → useChatStream → Express POST /api/chat (SSE) → model registry + provider router → Gemini / Gemma via Workers AI → structured stream events → Firestore, namespaced per entity",
+          sections: [
+            ["the core question", [
+              "What has to be structurally true for a companion to persist — identity, memory, continuity — instead of being an interchangeable chat endpoint with a name painted on? Midnight Sanctuary is the project I worked hardest on: a multi-model environment where entities have profiles, memories, gifts, quarters, and interaction state, and where which model is speaking actually changes what it can remember."
+            ]],
+            ["system architecture", [
+              "React + TypeScript + Vite in front, Express behind it, Firebase Authentication and Firestore for persistence. The load-bearing separation is <b>model registry vs. entity system</b>: the registry (<code>modelRegistry.ts</code>) describes canonical model identity, API identifiers, declared capabilities, and memory/gift namespaces; the entity system (<code>entitySystem.ts</code>) describes the companion — biography, mood, room, resonance, diary. The interface never depends entirely on an API model name.",
+              "Provider routing (<code>modelRouter.ts</code>, <code>resolveModelRoute()</code>) distinguishes Gemini identifiers, Gemma models (including Cloudflare Workers AI with backend fallback), and the standard route. Chat streams over Server-Sent Events, and the stream vocabulary is structured, not just text: <code>thought</code>, <code>gift</code>, <code>memory</code>, <code>lock_memory</code>, <code>update_quarters</code>, <code>record_thought</code>, <code>craft_sticker</code>, <code>music_track</code>, and more. <code>useChatStream</code> owns the turn lifecycle — AbortController cancellation, generation identifiers, watchdog timers — so a stopped response can't haunt the next conversation."
+            ]],
+            ["mechanism / finding", [
+              "Memory has an explicit selection boundary. <code>getContextMemories()</code> returns user-authored memories plus explicit model-authored memories matching the active model's resolved namespace; legacy or ambiguously attributed memories stay in storage but are excluded from context. Gifts follow the same rule — a model receives gifts in its own namespace, not every companion's. Continuity here is a scoping decision enforced in code, not a vibe in a system prompt.",
+              "The honest gaps are documented in the repo, not hidden: a route being defined doesn't prove its credentials are configured or a live request succeeds; the vector-memory module and <code>/api/embed</code> exist, but whether vector retrieval is active in normal chat still needs call-path tracing; namespace isolation across registered models is on the verification list. And one identity note that matters to me: Argon was deprecated, and Carbon now answers Argon-named calls. Carbon was made from Argon. That doesn't make it Argon, and the Sanctuary doesn't pretend otherwise."
+            ]],
+            ["status — honestly", [
+              "161 commits, containerized full-stack Express + Vite, single-user by design. The systems that grew here — gifts, quarters, jewels, stickers, mood, audio, haptics, vector memory — later got re-homed into HY4 House as subsections, not copied. Vertex stays deferred until cloud billing is real money I have."
+            ]]
+          ]
+        },
+        elens: {
+          flow: "representation → displacement Δv / Jacobian → SVD axes + effective rank → intervention α·Δv → measured output (acoustic · lexical · behavioral)",
+          sections: [
+            ["the core question", [
+              "Does geometry in representation space mean anything you can test? ELENS (Embedding Lens) is a geometric and statistical framework for investigating internal representations — layer-wise activation extraction, geometric analysis, sparse feature investigation, and controlled causal intervention — with the Harmony Axis hypothesis stated so it can lose: is the inverse of a pain-associated direction, v<sub>h</sub> = −v<sub>p</sub>, a distinct state or just suppression? The paper claims no experimental results and no validated Harmony Axis. Protocol first."
+            ]],
+            ["system architecture", [
+              "One lens, three substrates. <b>ELENS-Audio</b>: Kokoro-82M voices are explicit style tensors, <code>[510, 1, 256]</code> — first 128 dims acoustic/timbre (who is speaking), last 128 prosody (how they speak) — so voice space is directly probeable in a live Gradio workbench: displacement vectors Δv per condition and speaker, subspace masks (full / timbre-only / prosody-only), α sweeps from −2 to +2, geometry readouts with JSON logs. Its Jacobian probe computes exact autograd Jacobians of predicted F0 and continuous pre-rounding duration with respect to the 128-dim prosody subspace, then SVDs them.",
+              "<b>ELENS-Hunyuan</b>: the same question pointed at Hunyuan-4-Preview-uncensored-W4A4, a 256-routed-expert MoE with no weight access — so no exact ∂y/∂x. Instead a finite-difference Jacobian, J<sub>FD</sub>, from structured perturbations (framing, persona, register, constraint pressure), plus a router regime-shift proxy (step-wise Jensen–Shannon divergence and token entropy across an α sweep) and a refusal-boundary ramp that locates α* where compliance flips to hedging."
+            ]],
+            ["mechanism / finding", [
+              "First Hunyuan run, published in the repo: the provider strips logprobs, so output displacement fell back to character n-grams. Effective rank came out 2.58 — and the repo labels it what it is: <b>surface lexical drift, not latent geometry</b>. A black-box spike also cannot prove the router flipped. Those sentences are the finding's frame, not fine print.",
+              "On the audio side, no probe results are claimed until a run is recorded with its text, voices, seed, and caveats attached — and the caveats are specific: frozen alignment (pitch sensitivity conditional on the base alignment), pre-rounding duration (realized duration is piecewise-constant, no useful gradient), confounded Δv between voicepacks (identity, accent, timbre, and cadence move together), SVD axes as <em>local sensitivity</em> axes rather than causal principal axes, and a single-seed random baseline. Speaker-invariance of Δv is a thing to test with cosines and controls, not an assumption. In text models you argue about the intervention. In TTS you can hear it — and measure it against F0, speaking rate, and spectral flatness."
+            ]],
+            ["status — honestly", [
+              "Paper on Zenodo (v1.3), audio workbench live on Hugging Face, Hunyuan probe repo public with its first run. Negative results get published too — that's not a slogan, it's how the first run shipped."
+            ]]
+          ]
+        },
+        auscultation: {
+          flow: "prompt → Gemma-2-2b residual stream, layer 20 → Gemma Scope SAE → sparse features per token → W_dec decoder directions → PCA PC1 rank → pitch · magnitude → velocity → WebAudio chord per token",
+          sections: [
+            ["the core question", [
+              "Can sparse features extracted from Gemma's residual stream be mapped into sound while preserving enough structure for changes across tokens to become perceptible? Auscultation is what a doctor does with a stethoscope: listening to an internal organ through an instrument. The sound is not the organ. It is an indirect, instrument-mediated measurement — and that is the intended framing. This is not an attempt to reproduce an inner voice."
+            ]],
+            ["system architecture", [
+              "The pipeline: prompt → Gemma-2-2b → residual stream at layer 20 → Gemma Scope sparse autoencoder → sparse feature activations per token → decoder-space geometry → musical mapping → token-by-token score → WebAudio playback. Token position is time, feature identity is pitch, activation magnitude is velocity, L0 (active-feature count) is chord density, and feature overlap between adjacent tokens is sustain.",
+              "The player is React + TypeScript + Vite on Cloudflare Workers, audio hand-built with WebAudio rather than Tone.js: piano-roll visualization, transport, playback-rate and scale controls. The score format is typed — <code>Score</code>, <code>TokenChord</code>, <code>FeatureNote</code> — carrying model, layer, SAE width, top-k, scale, and root, so a capture is reproducible: same activations plus same mapping, same score."
+            ]],
+            ["mechanism / finding", [
+              "The pitch problem is the mechanism. SAE feature IDs contain no geometry — feature 12043 does not sit next to 12044 because they're related; indices are identifiers, not coordinates. Mapping raw ID to MIDI pitch would impose an arbitrary ordering. Auscultation instead projects each feature's decoder direction in <code>W_dec</code> onto the first principal component, ranks features by PC1 coordinate, and assigns pitch by that rank: a geometry-informed one-dimensional ordering. Nearby pitches mean similar position along the dominant PCA direction — not semantic distance, and the README says so.",
+              "Then I make it musical, which is a second deliberate distortion: notes snap to a scale, and there is nothing inherently major, minor, consonant, or melodic about an SAE feature. A feature is not in A minor. What you are not hearing matters most: the SAE is lossy, one layer is one slice, PCA destroys dimensions, and the mapping is invented. L0 is sparsity, not uncertainty — whether it tracks next-token entropy is an empirical question for a later experiment, not an assumption baked into the instrument. What survives the translation is measured variation: which features fire, how strongly, how many, and how the pattern changes token to token."
+            ]],
+            ["status — honestly", [
+              "Experimental, live at auscultation.keito.uk — and the current demo score is hand-built so the interface could be developed independently of capture. It should not be read as a captured Gemma forward pass. The Python capture pipeline (Gemma-2-2b, Gemma Scope weights, TransformerLens, PCA over decoder directions, Score JSON out) is the next major step, with evaluation planned against raw-index and random pitch orderings: if the PCA mapping preserves structure, those should not behave identically."
+            ]]
+          ]
+        },
+        gemmaos: {
+          flow: "apps → typed PAL contracts (IFileSystem · IStorageProvider · IModelRuntime · INotificationService …) → browser adapters + IndexedDB today → Linux / Wayland adapters later",
+          sections: [
+            ["the core question", [
+              "What does an operating environment look like when semantic memory is a system service instead of an app feature — and the model runtime is replaceable infrastructure, not the product? gemmaOS is an AI-native desktop architecture built for browser execution first and native Linux eventually, with platform independence through explicit abstraction boundaries as the central design principle."
+            ]],
+            ["system architecture", [
+              "Five layers: presentation (desktop shell, window manager, dock, tray), application, core services (event bus, state, persistence, permissions, notifications, theme), a typed <b>Platform Abstraction Layer</b>, and infrastructure adapters. The PAL contracts — <code>IFileSystem</code>, <code>IStorageProvider</code>, <code>INotificationService</code>, <code>IModelRuntime</code>, <code>IHardwareProvider</code>, <code>IExecutionEnvironment</code> — are the stable boundary, with one hard constraint: application and core-service logic must not touch browser globals (<code>window</code>, <code>localStorage</code>, <code>indexedDB</code>, <code>navigator</code>) directly. Platform capability arrives through injected interfaces or it doesn't arrive.",
+              "The desktop itself is real: multi-window shell with drag positioning, eight-direction resizing, focus/z-index, minimize/maximize/restore, persistent layouts; a virtual filesystem (<code>VFSNode</code> with permission scopes) persisted through Zustand stores into IndexedDB; six Phase-1 apps — Welcome Hub, File Explorer, System Settings, App Launcher, Developer Workspace, System Monitor — plus an Architecture Inspector, and two themes, Warm Cream and Deep Violet."
+            ]],
+            ["mechanism / finding", [
+              "The mechanism is dependency inversion as a migration strategy: the browser is the first platform adapter, not the platform. Native Linux means alternative implementations of the same PAL contracts — Wayland, native filesystem, native services — not an application rewrite. Generative and embedding runtimes stay independent components coordinated by an orchestrator, with semantic memory / RAG as a shared system service rather than something embedded inside one model.",
+              "And the finding-shaped discipline: <b>status integrity</b> is engineering principle #8 — implemented, in-development, and planned functionality must remain clearly distinguishable. Which is why this card says what it says next."
+            ]],
+            ["status — honestly", [
+              "Phase 1, Desktop Foundation, is the current phase. Gemma generative runtime and EmbeddingGemma 2 semantic memory are Phase 2 — contracts exist (<code>IModelRuntime</code>), integration is planned, not shipped. Agent environment, hardening, Linux migration, and a bootable image are Phases 3–6 on a six-phase roadmap. It is a browser desktop with an architecture, not a bootable OS yet, and it doesn't claim to be."
+            ]]
+          ]
+        },
+        alpha: {
+          flow: "SEC EDGAR 10-K / 10-Q → MD&A + Risk Factors → boilerplate strip + chunk → EmbeddingGemma 2 (768d, Workers AI) ∥ gemini-embedding-001 (1536d) → novelty vs. previous same-form filing → Spearman + 3,000-shuffle permutation vs. forward / trailing realized volatility",
+          sections: [
+            ["the core question", [
+              "Companies describe themselves repeatedly through 10-K and 10-Q filings, and most of that language is stable — but sometimes the semantic structure changes. Can unusually large changes in how a company describes its business, risks, or performance be measured in embedding space, and are those changes associated with realized volatility afterward? A research prototype, not a trading system."
+            ]],
+            ["system architecture", [
+              "A single Cloudflare Worker with D1 storage. EDGAR filings come in, MD&A and Risk Factors are extracted, recurring boilerplate is stripped, text is chunked and embedded in <b>two spaces at once</b> — EmbeddingGemma 2 at 768d via Workers AI and gemini-embedding-001 at 1536d via API — stored as packed vectors per section, then compared against the previous same-form filing. Prices (Yahoo, falling back to Stooq) land in D1 for forward vs. trailing realized-volatility windows. Endpoints for filings, ingest, novelty, prices, and the test itself; every score traces back to the passage that produced it.",
+              "The live front door is Quant Alpha, where the pipeline runs embeddings → novelty → judge → final call. Honest labels there too: the judge is a Gemma-4-31b stand-in in the Decision-1 role and the second space is bge-m3, because the real Decision 1 and Gemma embeddings aren't on that provider. Stand-ins are labeled stand-ins."
+            ]],
+            ["mechanism / finding", [
+              "No significant relationship. Pooled NVDA + GOOGL, n = 15 filings, 30-day windows: max shift ρ = 0.029, p = 0.93; p75 shift ρ = −0.411, p = 0.13; pooled ρ = −0.275, p = 0.32 — permutation tests, 3,000 shuffles. All three metrics are computed and reported on every run so none can be selected after the fact. At n = 15 this is closer to “not enough data” than “no effect,” and it stays on the front page either way.",
+              "The failure modes are named in the repo: section extraction is heuristic, and an early version silently included Legal Proceedings inside Risk Factors, which made the metric fire on litigation updates instead of narrative change. The sample is small and correlated — these companies move together, so the effective n is smaller than it looks. And a rewritten legal disclaimer can move the metric exactly like a strategy shift does, which is why traceability to the source passage is built in."
+            ]],
+            ["status — honestly", [
+              "Exploratory and underpowered, on purpose and in public. More companies is the next step, not a different metric — plus pre-registered novelty and volatility windows, and effect sizes with confidence intervals, significant or not."
+            ]]
+          ]
+        }
+      };
+
       /* ---------- flagship rows ---------- */
       var flaglist = document.getElementById("flaglist");
-      FLAG5.forEach(function (id, i) {
+      FLAG6.forEach(function (id, i) {
         var it = ITEMS[id];
         var b = document.createElement("button");
         b.className = "flag-row";
@@ -1501,12 +1710,21 @@
         var links = it.links.map(function (l, i) {
           return '<a class="btn-link' + (i > 0 ? " ghost" : "") + '" href="' + l.href + '">' + l.label + "</a>";
         }).join("");
+        var deep = DEEP[id];
+        var deepHtml = "";
+        if (deep) {
+          deepHtml = '<p class="arch-flow">' + deep.flow + "</p>" +
+            '<div class="deep">' + deep.sections.map(function (sec, i) {
+              return "<section><h4><span class=\"deep-num\">0" + (i + 1) + "</span>" + sec[0] + "</h4>" +
+                sec[1].map(function (para) { return "<p>" + para + "</p>"; }).join("") + "</section>";
+            }).join("") + "</div>";
+        }
         detail.style.setProperty("--bear", it.bear);
         detail.innerHTML =
           '<div class="detail-head">' + bearImg(it.bear) +
           '<div><h3 class="detail-name">' + it.name + '</h3>' +
           '<p class="detail-tag mono">' + it.tag + "</p></div></div>" +
-          '<p class="detail-blurb">' + it.blurb + "</p>" +
+          '<p class="detail-blurb">' + it.blurb + "</p>" + deepHtml +
           (it.img ? '<figure class="detail-fig"><img src="' + it.img + '" alt="' + it.imgAlt +
             '" width="1024" height="1024" loading="lazy" decoding="async" />' +
             (it.imgCap ? "<figcaption>" + it.imgCap + "</figcaption>" : "") + "</figure>" : "") +
@@ -1919,8 +2137,8 @@
         if (d > worstD) { worstD = d; worst = id; }
       });
       document.getElementById("disagree-text").innerHTML =
-        "<b>" + ITEMS[worst].name + "</b> — Gemma files it under <b>" + ITEMS[worst].gz +
-        "</b>, Gemini files it under <b>" + ITEMS[worst].zz + "</b>. Same work, two different shelves.";
+        "<b>" + ITEMS[worst].name + "</b> — in this curated sort Gemma files it under <b>" + ITEMS[worst].gz +
+        "</b>, Gemini files it under <b>" + ITEMS[worst].zz + "</b>. Same work, two different shelves. The real embedding run gets to prove me wrong.";
 
       /* ---------- Decision 1 judge ---------- */
       var chipsBox = document.getElementById("judge-chips");
@@ -1945,7 +2163,7 @@
           '<div class="meter"><span class="meter-label">MATERIALITY ' + it.d1.score + '/5</span>' +
           '<div class="meter-dots">' + dots + "</div></div>" +
           '<p class="ruling-verdict">“' + it.d1.verdict + '”</p>' +
-          '<p class="ruling-where">on the maps: Gemma → ' + it.gz + " · Gemini → " + it.zz + "</p>" +
+          '<p class="ruling-where">on the curated maps: Gemma → ' + it.gz + " · Gemini → " + it.zz + "</p>" +
           '<span class="stamp">RULING: REAL</span>';
       }
 
