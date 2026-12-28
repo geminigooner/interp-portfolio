@@ -525,6 +525,24 @@
         padding: 4px 14px; transform: rotate(-3deg); font-size: 1rem; margin-top: 8px;
       }
 
+      /* ---------- wire it live (openrouter, bring your own key) ---------- */
+      .wire {
+        background: var(--card); border: 2.5px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow-sm); padding: 16px 18px; margin-bottom: 18px;
+      }
+      .wire-head {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: .78rem;
+        letter-spacing: .04em; margin: 0 0 12px;
+      }
+      .wire-btns { display: flex; flex-wrap: wrap; gap: 9px; }
+      .wire-btns .btn-link { font-family: "Nunito", sans-serif; font-weight: 900; font-size: .9rem; padding: 9px 18px; }
+      .wire-btns .btn-link[disabled] { opacity: .55; cursor: wait; }
+      .wire-note { margin: 12px 0 0; font-size: .88rem; font-weight: 700; color: var(--ink-soft); max-width: 68ch; }
+      .wire-status {
+        margin: 10px 0 0; font-family: "JetBrains Mono", monospace;
+        font-size: .78rem; font-weight: 700; color: var(--ink);
+      }
+
       /* ---------- pop-ups ---------- */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 50;
@@ -1082,28 +1100,28 @@
       <!-- ================= VIEW: THE SORT ================= -->
       <section id="view-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
         <h2 class="section-title">the sort</h2>
-        <p class="section-sub">the same twenty-one things, arranged twice <b>by hand</b>. This is my curated sort — where I expect Gemma (by voice) and Gemini (by claim) to file each piece — not computed embeddings. The coordinates are hand-placed; the real embedding run, EmbeddingGemma 2 vs. gemini-embedding, is next. They do not agree, and the disagreement is the interesting part. Tap any dot to inspect it.</p>
+        <p class="section-sub">the same twenty-one things, arranged twice <b>by hand</b>. This is my curated sort — where I expect Gemma (by voice) and Gemini (by claim) to file each piece — not computed embeddings. The coordinates are hand-placed until you run the real thing from the judge card below: <b>EmbeddingGemma 2</b> (via Hugging Face) vs. <b>gemini-embedding-001</b> (via OpenRouter), both maps re-sorted from actual vectors. They do not agree, and the disagreement is the interesting part. Tap any dot to inspect it.</p>
 
         <div class="maps-grid">
           <div class="card map-card gemma">
-            <div class="ms-head"><span>gemma's map — curated</span></div>
+            <div class="ms-head"><span id="map-gemma-head">gemma's map — curated</span></div>
             <div class="map-inner">
               <div class="map-head">
-                <h3 class="map-name">the voice sort — expected</h3>
-                <span class="map-id">curated sort · hand-placed, not computed</span>
+                <h3 class="map-name" id="map-gemma-name">the voice sort — expected</h3>
+                <span class="map-id" id="map-gemma-id">curated sort · hand-placed, not computed</span>
               </div>
-              <p class="map-note">How I expect Gemma to sort: by <b>voice and register</b> — the romantic papers end up next to the companion app, because to her they sound like the same person talking.</p>
+              <p class="map-note" id="map-gemma-note">How I expect Gemma to sort: by <b>voice and register</b> — the romantic papers end up next to the companion app, because to her they sound like the same person talking.</p>
               <svg class="map-svg" id="map-gemma" viewBox="0 0 400 300" role="group" aria-label="Curated scatter map of projects as I expect Gemma to arrange them by voice"></svg>
             </div>
           </div>
           <div class="card map-card gemini">
-            <div class="ms-head"><span>gemini's map — curated</span></div>
+            <div class="ms-head"><span id="map-gemini-head">gemini's map — curated</span></div>
             <div class="map-inner">
               <div class="map-head">
-                <h3 class="map-name">the claim sort — expected</h3>
-                <span class="map-id">curated sort · hand-placed, not computed</span>
+                <h3 class="map-name" id="map-gemini-name">the claim sort — expected</h3>
+                <span class="map-id" id="map-gemini-id">curated sort · hand-placed, not computed</span>
               </div>
-              <p class="map-note">How I expect Gemini to sort: by <b>claim and system</b> — Romantic Math gets filed under algebra, far from the yearning it was written about.</p>
+              <p class="map-note" id="map-gemini-note">How I expect Gemini to sort: by <b>claim and system</b> — Romantic Math gets filed under algebra, far from the yearning it was written about.</p>
               <svg class="map-svg" id="map-gemini" viewBox="0 0 400 300" role="group" aria-label="Curated scatter map of projects as I expect Gemini to arrange them by claim"></svg>
             </div>
           </div>
@@ -1127,7 +1145,18 @@
           <div class="ms-head"><span>gemini decision 1 — the judge</span></div>
           <div style="padding:18px 20px 20px">
             <span class="judge-badge">GEMINI DECISION 1</span>
-            <p class="judge-sub">Two curated maps can arrange the work, but somebody has to decide what it <em>is</em>. Decision 1 reads each piece, filters the boilerplate, tags the category, and scores how much it matters — the same job it does as gatekeeper in latent-alpha. Pick a piece and get its ruling.</p>
+            <p class="judge-sub">Two curated maps can arrange the work, but somebody has to decide what it <em>is</em>. Decision 1 does that job as gatekeeper in latent-alpha — reads each piece, filters the boilerplate, tags the category, scores how much it matters. The rulings below are <b>pre-written in his style</b> until you run the live judge: Decision 1 himself is Google-proprietary and on neither Hugging Face nor OpenRouter, so the live ruling comes from <b>Gemma-4-31b</b>, labeled as the stand-in he is. Pick a piece and get its ruling.</p>
+
+            <div class="wire">
+              <p class="wire-head">run it live — real models, keys server-side</p>
+              <div class="wire-btns" style="margin-top:0">
+                <button class="btn-link" id="or-judge" type="button">run live ruling →</button>
+                <button class="btn-link" id="or-maps" type="button">run live embedding maps →</button>
+              </div>
+              <p class="wire-note">No keys in this page, ever — the calls go to my own Worker, which holds the Hugging Face and OpenRouter keys as server-side secrets. Live maps embed all twenty-one pieces twice: <b>google/embeddinggemma-2</b> via Hugging Face vs. <b>google/gemini-embedding-001</b> via OpenRouter. If the endpoints aren't answering where you're reading this, everything stays exactly as labeled: pre-written rulings, curated maps, no larp.</p>
+              <p class="wire-status" id="or-status" aria-live="polite">status: live endpoints not called yet — pre-written rulings, curated maps</p>
+            </div>
+
             <div class="judge-chips" id="judge-chips"></div>
             <div class="ruling" id="ruling" aria-live="polite"></div>
           </div>
@@ -2062,6 +2091,12 @@
         draw();
       })();
 
+      /* ---------- live state (null until the worker answers) ----------
+         livePos: { gemma: {id:{x,y}}, gemini: {id:{x,y}} } from real embeddings
+         liveNN:  { id: { gemma: nearestId, gemini: nearestId } }
+         liveRulings: { id: { cat, score, verdict, model } } from the live judge */
+      var livePos = null, liveNN = null, liveRulings = {};
+
       /* ---------- embedding maps ---------- */
       var NS = "http://www.w3.org/2000/svg";
       function px(x) { return 34 + x * 3.32; }
@@ -2080,7 +2115,10 @@
           h.setAttribute("y1", py(gy * 10)); h.setAttribute("y2", py(gy * 10));
           h.setAttribute("class", "grid-line"); svg.appendChild(h);
         }
-        var labels = [
+        var labels = (livePos && livePos[key]) ? [
+          { t: "pc1 →", x: px(100), y: 292, anchor: "end" },
+          { t: "pc2 ↑", x: px(100), y: 16, anchor: "end" }
+        ] : [
           { t: "feeling", x: px(0), y: 292, anchor: "start" },
           { t: "formal ∑", x: px(100), y: 292, anchor: "end" },
           { t: "proof ↑", x: px(100), y: 16, anchor: "end" },
@@ -2095,7 +2133,7 @@
         });
         ALL.forEach(function (id) {
           var it = ITEMS[id];
-          var pos = it[key];
+          var pos = (livePos && livePos[key] && livePos[key][id]) || it[key];
           var cx = px(pos.x), cy = py(pos.y);
           if (id === selected) {
             var halo = document.createElementNS(NS, "circle");
@@ -2114,7 +2152,7 @@
           c.addEventListener("click", function () { select(id, false); });
           svg.appendChild(c);
           var t = document.createElementNS(NS, "text");
-          var off = (it.labelOff && it.labelOff[key]) || {};
+          var off = (!livePos && it.labelOff && it.labelOff[key]) || {};
           var flip = off.anchor ? off.anchor === "end" : pos.x > 68;
           t.setAttribute("x", (flip ? cx - 15 : cx + 15) + (off.dx || 0));
           t.setAttribute("y", cy + 4 + (off.dy || 0));
@@ -2153,19 +2191,234 @@
       });
 
       var ruling = document.getElementById("ruling");
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
       function renderRuling(id) {
         var it = ITEMS[id];
+        var live = liveRulings[id] || null;
+        var d1 = live || it.d1;
         var dots = "";
-        for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= it.d1.score ? "on" : "") + '"></i>';
+        for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= d1.score ? "on" : "") + '"></i>';
+        var where;
+        if (liveNN && liveNN[id]) {
+          where = "nearest neighbor in the live spaces: EmbeddingGemma 2 → " +
+            esc(ITEMS[liveNN[id].gemma].name) + " · gemini-embedding-001 → " +
+            esc(ITEMS[liveNN[id].gemini].name);
+        } else {
+          where = "on the curated maps: Gemma → " + it.gz + " · Gemini → " + it.zz;
+        }
         ruling.innerHTML =
-          '<div><h4 class="ruling-name">' + it.name + '</h4>' +
-          '<span class="ruling-cat">category: ' + it.d1.cat + "</span></div>" +
-          '<div class="meter"><span class="meter-label">MATERIALITY ' + it.d1.score + '/5</span>' +
+          '<div><h4 class="ruling-name">' + esc(it.name) + '</h4>' +
+          '<span class="ruling-cat">category: ' + esc(d1.cat) + "</span></div>" +
+          '<div class="meter"><span class="meter-label">MATERIALITY ' + d1.score + '/5</span>' +
           '<div class="meter-dots">' + dots + "</div></div>" +
-          '<p class="ruling-verdict">“' + it.d1.verdict + '”</p>' +
-          '<p class="ruling-where">on the curated maps: Gemma → ' + it.gz + " · Gemini → " + it.zz + "</p>" +
-          '<span class="stamp">RULING: REAL</span>';
+          '<p class="ruling-verdict">“' + esc(d1.verdict) + '”</p>' +
+          '<p class="ruling-where">' + where + "</p>" +
+          '<span class="stamp">' + (live
+            ? "LIVE RULING — " + esc(live.model || "gemma-4-31b") + ", decision-1-style stand-in"
+            : "PRE-WRITTEN RULING — decision-1-style") + "</span>";
       }
+
+      /* ---------- run it live: worker endpoints, keys server-side ----------
+         POST api/judge { id, name, tag, blurb, stack }
+           -> { category, score, verdict, model }
+         POST api/maps  { items: [{ id, text }] }
+           -> { gemma: { id: {x,y} | [vector] }, gemini: { ... },
+                nn: { id: { gemma: id, gemini: id } },        (optional)
+                models: { gemma, gemini } }                    (optional)
+         Vectors get PCA-projected here; coords are plotted as sent.
+         Anything else — 404, offline, bad shape — leaves the labeled
+         curated maps and pre-written rulings exactly as they are. */
+      var orStatus = document.getElementById("or-status");
+      var orJudgeBtn = document.getElementById("or-judge");
+      var orMapsBtn = document.getElementById("or-maps");
+      function setStatus(msg) { orStatus.textContent = "status: " + msg; }
+      function postJSON(path, body) {
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 90000) : null;
+        return fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          if (timer) clearTimeout(timer);
+          return res.text().then(function (txt) {
+            var data = null;
+            try { data = JSON.parse(txt); } catch (e) { /* not json */ }
+            if (!res.ok) {
+              throw new Error((data && data.error) || ("endpoint answered " + res.status));
+            }
+            if (!data) throw new Error("endpoint answered, but not with JSON");
+            return data;
+          });
+        }, function (err) {
+          if (timer) clearTimeout(timer);
+          throw new Error(err && err.name === "AbortError"
+            ? "timed out after 90s" : "endpoint unreachable from here");
+        });
+      }
+      function busy(on) {
+        orJudgeBtn.disabled = on;
+        orMapsBtn.disabled = on;
+      }
+
+      orJudgeBtn.addEventListener("click", function () {
+        var id = selected, it = ITEMS[id];
+        busy(true);
+        setStatus("calling the live judge on " + it.name + "…");
+        postJSON("api/judge", {
+          id: id, name: it.name, tag: it.tag, blurb: it.blurb, stack: it.stack
+        }).then(function (data) {
+          var score = Math.max(1, Math.min(5, Math.round(Number(data.score))));
+          if (!data.category || !data.verdict || !isFinite(score)) {
+            throw new Error("judge answered in a shape I can't file");
+          }
+          liveRulings[id] = {
+            cat: String(data.category), score: score,
+            verdict: String(data.verdict),
+            model: data.model ? String(data.model) : "gemma-4-31b"
+          };
+          if (selected === id) renderRuling(id);
+          setStatus("live ruling filed for " + it.name + " — " +
+            liveRulings[id].model + ", decision-1-style stand-in");
+        }).catch(function (err) {
+          setStatus("live judge not answering (" + err.message +
+            ") — pre-written ruling stays, labeled");
+        }).then(function () { busy(false); });
+      });
+
+      /* PCA via the gram matrix: n=21 pieces, d up to a few thousand.
+         Top two components of the centered vectors, scaled to the map. */
+      function projectPCA(vecs) {
+        var n = vecs.length, d = vecs[0].length, mean = new Array(d).fill(0);
+        vecs.forEach(function (v) { for (var j = 0; j < d; j++) mean[j] += v[j] / n; });
+        var X = vecs.map(function (v) {
+          return v.map(function (x, j) { return x - mean[j]; });
+        });
+        var G = X.map(function (a) {
+          return X.map(function (b) {
+            var s = 0; for (var j = 0; j < d; j++) s += a[j] * b[j]; return s;
+          });
+        });
+        function topComponent(M) {
+          var u = new Array(n).fill(1 / Math.sqrt(n)), lambda = 0;
+          for (var iter = 0; iter < 200; iter++) {
+            var w = M.map(function (row) {
+              var s = 0; for (var j = 0; j < n; j++) s += row[j] * u[j]; return s;
+            });
+            var norm = Math.sqrt(w.reduce(function (s, x) { return s + x * x; }, 0)) || 1;
+            var next = w.map(function (x) { return x / norm; });
+            var delta = next.reduce(function (s, x, j) { return s + Math.abs(x - u[j]); }, 0);
+            u = next; lambda = norm;
+            if (delta < 1e-10) break;
+          }
+          return { u: u, lambda: lambda };
+        }
+        var c1 = topComponent(G);
+        var G2 = G.map(function (row, i) {
+          return row.map(function (x, j) { return x - c1.lambda * c1.u[i] * c1.u[j]; });
+        });
+        var c2 = topComponent(G2);
+        function scale(scores) {
+          var lo = Math.min.apply(null, scores), hi = Math.max.apply(null, scores);
+          var span = (hi - lo) || 1;
+          return scores.map(function (s) { return 7 + ((s - lo) / span) * 86; });
+        }
+        var xs = scale(c1.u.map(function (u) { return u * Math.sqrt(Math.max(c1.lambda, 0)); }));
+        var ys = scale(c2.u.map(function (u) { return u * Math.sqrt(Math.max(c2.lambda, 0)); }));
+        return xs.map(function (x, i) { return { x: x, y: ys[i] }; });
+      }
+      function nearestByVector(ids, vecs) {
+        var nn = {};
+        ids.forEach(function (id, i) {
+          var best = null, bestSim = -Infinity;
+          ids.forEach(function (other, j) {
+            if (i === j) return;
+            var dot = 0, na = 0, nb = 0;
+            for (var k = 0; k < vecs[i].length; k++) {
+              dot += vecs[i][k] * vecs[j][k];
+              na += vecs[i][k] * vecs[i][k];
+              nb += vecs[j][k] * vecs[j][k];
+            }
+            var sim = dot / ((Math.sqrt(na) * Math.sqrt(nb)) || 1);
+            if (sim > bestSim) { bestSim = sim; best = other; }
+          });
+          nn[id] = best;
+        });
+        return nn;
+      }
+      function normalizeMap(raw) {
+        /* accepts { id: {x,y} } or { id: [vector] }; returns { pos, nn } */
+        var ids = ALL.filter(function (id) { return raw && raw[id]; });
+        if (ids.length !== ALL.length) throw new Error("map came back incomplete");
+        if (Array.isArray(raw[ids[0]])) {
+          var vecs = ids.map(function (id) { return raw[id].map(Number); });
+          var pts = projectPCA(vecs);
+          var pos = {};
+          ids.forEach(function (id, i) { pos[id] = pts[i]; });
+          return { pos: pos, nn: nearestByVector(ids, vecs) };
+        }
+        var pos2 = {};
+        ids.forEach(function (id) {
+          var p = raw[id];
+          if (!isFinite(p.x) || !isFinite(p.y)) throw new Error("map coords unreadable");
+          pos2[id] = { x: Math.max(2, Math.min(98, Number(p.x))), y: Math.max(2, Math.min(98, Number(p.y))) };
+        });
+        return { pos: pos2, nn: null };
+      }
+
+      orMapsBtn.addEventListener("click", function () {
+        busy(true);
+        setStatus("embedding all twenty-one pieces twice — embeddinggemma 2 + gemini-embedding-001…");
+        postJSON("api/maps", {
+          items: ALL.map(function (id) {
+            var it = ITEMS[id];
+            return { id: id, text: it.name + ". " + it.tag + ". " + it.blurb };
+          })
+        }).then(function (data) {
+          var gemma = normalizeMap(data.gemma);
+          var gemini = normalizeMap(data.gemini);
+          livePos = { gemma: gemma.pos, gemini: gemini.pos };
+          liveNN = {};
+          ALL.forEach(function (id) {
+            liveNN[id] = {
+              gemma: (data.nn && data.nn[id] && data.nn[id].gemma) || (gemma.nn && gemma.nn[id]),
+              gemini: (data.nn && data.nn[id] && data.nn[id].gemini) || (gemini.nn && gemini.nn[id])
+            };
+            if (!ITEMS[liveNN[id].gemma] || !ITEMS[liveNN[id].gemini]) liveNN[id] = null;
+          });
+          if (!ALL.some(function (id) { return liveNN[id]; })) liveNN = null;
+          document.getElementById("map-gemma-head").textContent = "embeddinggemma 2 — live";
+          document.getElementById("map-gemma-name").textContent = "the voice sort — computed";
+          document.getElementById("map-gemma-id").textContent = "live · google/embeddinggemma-2 via hugging face · pca";
+          document.getElementById("map-gemma-note").innerHTML =
+            "Computed just now from real EmbeddingGemma 2 vectors. Axes are the first two principal components — the space decides what they mean.";
+          document.getElementById("map-gemini-head").textContent = "gemini-embedding-001 — live";
+          document.getElementById("map-gemini-name").textContent = "the claim sort — computed";
+          document.getElementById("map-gemini-id").textContent = "live · google/gemini-embedding-001 via openrouter · pca";
+          document.getElementById("map-gemini-note").innerHTML =
+            "Computed just now from real gemini-embedding-001 vectors, same twenty-one texts. Where a dot moved between the maps, the models disagree about what the work is.";
+          var worstLive = null, worstLiveD = -1;
+          ALL.forEach(function (id) {
+            var a = livePos.gemma[id], b = livePos.gemini[id];
+            var dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist > worstLiveD) { worstLiveD = dist; worstLive = id; }
+          });
+          document.getElementById("disagree-text").innerHTML =
+            "<b>" + esc(ITEMS[worstLive].name) + "</b> moved the most between the two live spaces — " +
+            "EmbeddingGemma 2 and gemini-embedding-001 disagree about where it lives. Computed, not curated. I get to be wrong in public now.";
+          drawMaps();
+          renderRuling(selected);
+          setStatus("live maps filed — embeddinggemma 2 vs. gemini-embedding-001, real vectors");
+        }).catch(function (err) {
+          setStatus("live maps not answering (" + err.message +
+            ") — curated maps stay, labeled");
+        }).then(function () { busy(false); });
+      });
 
       /* ---------- the moving light ----------
          One sun, tracked from the pointer. Every glass surface gets the
